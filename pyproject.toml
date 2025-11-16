@@ -7,7 +7,9 @@ authors = [
     { name = "y-chiba1008", email = "chiba8e3@gmail.com" }
 ]
 requires-python = ">=3.13"
-dependencies = []
+dependencies = [
+    "requests>=2.32.5",
+]
 
 [project.scripts]
 artifacts = "artifacts:main"
