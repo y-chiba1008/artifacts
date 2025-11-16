@@ -1,2 +1,13 @@
+import click
+
 def main() -> None:
-    print("Hello from artifacts!")
+    # サブコマンドの登録
+    group = click.Group()
+    register_subcommands(group)
+    group()
+
+def register_subcommands(group):
+    '''
+    サブコマンドの登録
+    '''
+    pass
