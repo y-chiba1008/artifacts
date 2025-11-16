@@ -10,4 +10,9 @@ def register_subcommands(group):
     '''
     サブコマンドの登録
     '''
-    pass
+    # move
+    from artifacts.commands.move import move
+    group.add_command(move)
+
+if __name__ == '__main__':
+    main()
