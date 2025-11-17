@@ -21,4 +21,7 @@ def move(charcter, x, y):
         data=data
     ))
 
+    if response is None:
+        return
+
     click.echo(response)

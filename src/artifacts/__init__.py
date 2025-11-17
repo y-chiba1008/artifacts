@@ -14,5 +14,9 @@ def register_subcommands(group):
     from artifacts.commands.move import move
     group.add_command(move)
 
+    # fight
+    from artifacts.commands.fight import fight
+    group.add_command(fight)
+
 if __name__ == '__main__':
     main()

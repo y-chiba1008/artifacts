@@ -5,7 +5,7 @@ from artifacts.setting import load_setting
 
 SERVER = 'https://api.artifactsmmo.com'
 
-async def send_request(url_path: str, method: str, data: dict):
+async def send_request(url_path: str, method: str, data: dict) -> dict[str, object] | None:
     # エンドポイントURLの構築
     url = f'{SERVER}{url_path}'
     
@@ -25,6 +25,15 @@ async def send_request(url_path: str, method: str, data: dict):
                 headers=headers,
                 json=data,
             )
-            return response.json()
+            response = response.json()
+
+            if 'error' in response:
+                 error = response['error']
+                 click.echo(f'error[{error['code']}] {error['message']}', err=True)
+                 return None
+            else:
+                return response
+
     except Exception as e:
-            click.echo(f'An error occurred during the request: {e}')
+            click.echo(f'An error occurred during the request: {e}', err=True)
+            return None
